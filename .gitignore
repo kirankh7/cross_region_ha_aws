@@ -1,10 +1,18 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl
+crash.log
+
+# SSH Keys
+**/keys/
+*.pem
+*_key
+*_key.pub
+
+# Secrets
 *.tfvars
-*.tfvars.backup
-mykey
-.terraform
-.idea/
-terraform.tfstate
-terraform.tfstate.backup
-terraform.tfstate
-terraform.tfstate.d
-demo-18b
+!*.tfvars.example
+.env
