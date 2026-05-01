@@ -1,0 +1,28 @@
+name: Terraform
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.6.x"
+      - name: Validate Dev
+        run: |
+          cd terraform/environments/dev
+          terraform init -backend=false
+          terraform validate
+          terraform fmt -check
+      - name: Validate Prod
+        run: |
+          cd terraform/environments/prod
+          terraform init -backend=false
+          terraform validate
+          terraform fmt -check
